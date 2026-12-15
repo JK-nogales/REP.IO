@@ -3,6 +3,7 @@ import { Activity, ShieldCheck } from 'lucide-react';
 import Camera from './components/Camera.jsx';
 import IntroOverlay from './components/IntroOverlay.jsx';
 import Rehabilitation from './components/Rehabilitation.jsx';
+import Research from './components/Research.jsx';
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
@@ -20,6 +21,7 @@ export default function App() {
         <nav className="app-navigation" aria-label="Main navigation">
           <button type="button" className={activeView === 'movement' ? 'is-active' : ''} aria-current={activeView === 'movement' ? 'page' : undefined} onClick={() => setActiveView('movement')}>Movement lab</button>
           <button type="button" className={activeView === 'rehabilitation' ? 'is-active' : ''} aria-current={activeView === 'rehabilitation' ? 'page' : undefined} onClick={() => setActiveView('rehabilitation')}>Rehabilitation</button>
+          <button type="button" className={activeView === 'research' ? 'is-active' : ''} aria-current={activeView === 'research' ? 'page' : undefined} onClick={() => setActiveView('research')}>Research</button>
         </nav>
         <div className="privacy-note"><ShieldCheck size={15} /><span>On-device only</span></div>
       </header>
@@ -41,7 +43,7 @@ export default function App() {
               <span className="local-badge"><i /> No video leaves your device</span>
             </footer>
           </>
-        ) : <Rehabilitation />}
+        ) : activeView === 'rehabilitation' ? <Rehabilitation /> : <Research />}
       </div>
     </main>
   );
