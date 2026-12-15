@@ -3,7 +3,7 @@ import { Camera as CameraIcon, CameraOff, FlipHorizontal, LoaderCircle, RotateCc
 import { usePoseDetector } from '../hooks/usePoseDetector.js';
 import { REP_DEPTH_ANGLE, REP_DEPTH_RANGE } from '../utils/exercises.js';
 
-export default function Camera() {
+export default function Camera({ onRepUpdate }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -17,6 +17,9 @@ export default function Camera() {
     registration, startRegistration, continueRegistration, resetRegistration,
   } = usePoseDetector(videoRef, canvasRef, active);
   const currentExercise = selectedExercise || exercise;
+  useEffect(() => {
+    onRepUpdate?.(reps, currentExercise);
+  }, [reps, currentExercise, onRepUpdate]);
   const depthAngle = currentExercise
     ? currentExercise === 'squat'
       ? angles?.squatKnee
